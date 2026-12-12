@@ -44,7 +44,7 @@ export function SiteNav() {
         </PopoverContent>
       </Popover>
       <a
-        href="tel:+46000000000"
+        href="tel:+46790112029"
         className="glass justify-self-end rounded-full border border-line px-4 py-2 text-[0.95rem] text-foreground transition duration-200 hover:-translate-y-0.5 hover:border-accent"
       >
         Ring oss
