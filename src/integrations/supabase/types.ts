@@ -21,6 +21,7 @@ export type Database = {
           reason: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           blocked_date: string
           created_at?: string
@@ -35,8 +36,42 @@ export type Database = {
         }
         Relationships: []
       }
+      booking_photos: {
+        Row: {
+          booking_id: string
+          created_at: string
+          id: string
+          note: string | null
+          storage_path: string
+        }
+        ComputedFields: never
+        Insert: {
+          booking_id: string
+          created_at?: string
+          id?: string
+          note?: string | null
+          storage_path: string
+        }
+        Update: {
+          booking_id?: string
+          created_at?: string
+          id?: string
+          note?: string | null
+          storage_path?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "booking_photos_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: false
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       bookings: {
         Row: {
+          confirmation_sent_at: string | null
           created_at: string
           customer_id: string
           id: string
@@ -44,13 +79,16 @@ export type Database = {
           pickup_address: string
           pickup_date: string
           pickup_time: string
+          receipt_sent_at: string | null
           submission_id: string
           updated_at: string
           withdrawal_consent_at: string | null
           withdrawal_consent_text: string | null
           withdrawal_consent_version: string | null
         }
+        ComputedFields: never
         Insert: {
+          confirmation_sent_at?: string | null
           created_at?: string
           customer_id: string
           id?: string
@@ -58,6 +96,7 @@ export type Database = {
           pickup_address: string
           pickup_date: string
           pickup_time: string
+          receipt_sent_at?: string | null
           submission_id: string
           updated_at?: string
           withdrawal_consent_at?: string | null
@@ -65,6 +104,7 @@ export type Database = {
           withdrawal_consent_version?: string | null
         }
         Update: {
+          confirmation_sent_at?: string | null
           created_at?: string
           customer_id?: string
           id?: string
@@ -72,6 +112,7 @@ export type Database = {
           pickup_address?: string
           pickup_date?: string
           pickup_time?: string
+          receipt_sent_at?: string | null
           submission_id?: string
           updated_at?: string
           withdrawal_consent_at?: string | null
@@ -98,6 +139,7 @@ export type Database = {
           phone: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address: string
           created_at?: string
@@ -128,6 +170,7 @@ export type Database = {
           timing: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           code: string
@@ -162,6 +205,7 @@ export type Database = {
           status: Database["public"]["Enums"]["payment_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount_ore?: number | null
           booking_id: string
@@ -214,6 +258,7 @@ export type Database = {
           updated_at: string
           weekday: number
         }
+        ComputedFields: never
         Insert: {
           closes_at: string
           created_at?: string
@@ -243,6 +288,7 @@ export type Database = {
           starts_on: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -272,6 +318,7 @@ export type Database = {
           price_per_knife_ore: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           min_knives: number

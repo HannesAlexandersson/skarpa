@@ -30,3 +30,16 @@ describe("knife count", () => {
     expect(bookingSchema.parse({ ...base, knifeCount: "3" }).knifeCount).toBe(3);
   });
 });
+
+describe("public price list", () => {
+  it("lists total and per-knife price for each count, and 5+ per knife", async () => {
+    const { priceListRows } = await import("@/lib/pricing");
+    expect(priceListRows(DEFAULT_PRICING)).toEqual([
+      { label: "1 kniv", totalOre: kr(150), perKnifeOre: kr(150) },
+      { label: "2 knivar", totalOre: kr(240), perKnifeOre: kr(120) },
+      { label: "3 knivar", totalOre: kr(330), perKnifeOre: kr(110) },
+      { label: "4 knivar", totalOre: kr(420), perKnifeOre: kr(105) },
+      { label: "5+ knivar", totalOre: null, perKnifeOre: kr(100) },
+    ]);
+  });
+});

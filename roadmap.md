@@ -23,3 +23,4 @@
 - [x] Require explicit withdrawal-period consent in a popup before saving a booking.
 - [x] Store consent evidence on bookings and expose it in the admin API and admin web.
 - [x] Test cancellation, validation, consent persistence, retry behavior and the complete booking flow.
+- [x] Price list page from database, about page story, contact details.

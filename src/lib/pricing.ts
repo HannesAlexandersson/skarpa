@@ -30,3 +30,22 @@ export function calculatePriceOre(rules: PricingRules, knives: number, date?: st
 }
 
 export const formatKr = (ore: number) => `${(ore / 100).toLocaleString("sv-SE", { maximumFractionDigits: 2 })} kr`;
+
+export type PriceListRow = { label: string; totalOre: number | null; perKnifeOre: number };
+
+/** Rows for the public price list: one per knife count, and "N+" for the cheapest tier. */
+export function priceListRows(rules: PricingRules): PriceListRow[] {
+  const tiers = [...rules.tiers].sort((a, b) => a.minKnives - b.minKnives);
+  const rows: PriceListRow[] = [];
+  tiers.forEach((tier, i) => {
+    const next = tiers[i + 1];
+    if (!next) {
+      rows.push({ label: `${tier.minKnives}+ knivar`, totalOre: null, perKnifeOre: tier.pricePerKnifeOre });
+      return;
+    }
+    for (let n = tier.minKnives; n < next.minKnives; n++) {
+      rows.push({ label: n === 1 ? "1 kniv" : `${n} knivar`, totalOre: tier.pricePerKnifeOre * n, perKnifeOre: tier.pricePerKnifeOre });
+    }
+  });
+  return rows;
+}
